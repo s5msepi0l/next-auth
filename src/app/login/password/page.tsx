@@ -9,15 +9,33 @@ export default function Login() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
 
+    const [csrfToken, setCsrfToken] = useState("");
+
+    useEffect(() => {
+        (async() => {
+            const request = await fetch("/api/csrf", { credentials: "include" });
+            const data = await request.json();
+            setCsrfToken(data.csrfToken);
+        })()
+    }, [])
+
     const handleSubmit = async (event: any) => {
         event.preventDefault();
         console.log(event.target);
 
 
-        const response = await fetch(`/api/login?username=${username}&password=${password}`,{
+        const response = await fetch(`/api/login`,{
                 method: "POST",
-            }
-        );
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-Token": csrfToken
+                },
+                body: JSON.stringify({
+                    username: username,
+                    password: password
+                }),
+                credentials: "include"
+            });
 
         const data = await response.json();
 

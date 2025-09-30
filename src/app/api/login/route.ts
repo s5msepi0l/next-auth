@@ -1,9 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { NextApiRequest } from "next";
-
-export const users = [
-  { id: 100, username: "bob", password: "password123", admin: false, createdAt: 1758619750586 }
-]
+import { users } from "@/lib/sessions";
 
 export async function POST(req: NextRequest) {
    const params  = req.nextUrl.searchParams;
